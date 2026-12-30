@@ -1,6 +1,6 @@
 /* ==========================================================================
-   MORI NO CHA — Interactive Storefront Logic
-   Catalog, Variant Selection, Matcha Finder, Whisk Timer, Cart & Checkout
+   MORI NO CHA — Modern Responsive Japanese Tea House Logic
+   Catalog, Live Search, Tea Sommelier, Smart Cup Scaler, Timer, Cart & Scroll Spy
    ========================================================================== */
 
 (() => {
@@ -62,10 +62,46 @@
       shortDesc: 'คัดใบชาบอดี้แน่น หอมโทนถั่วคั่วและดาร์กช็อกโกแลต สีเขียวเข้มสวยเด่นชัด ไม่จมเมื่อผสมนมสดหรือนมโอ๊ต',
       notes: ['บอดี้แน่น', 'ถั่วคั่ว', 'ดาร์กช็อกโกแลต', 'สู้รสนม'],
       profile: { umami: 3, sweetness: 3, body: 5, astringency: 2 },
-      brewTip: 'แนะนำ 3–4g ตีกับน้ำอุ่น 40ml แล้วเทราดบนน้ำแข็งและนมโอ๊ตเย็น 130ml',
+      brewTip: 'แนะนำ 3.5g ตีกับน้ำอุ่น 40ml แล้วเทราดบนน้ำแข็งและนมโอ๊ตเย็น 130ml',
       variants: [
-        { id: 'kumo-50', label: 'ซองซิป 50g', servings: 'ชงได้ ~16 แก้ว', price: 450 },
-        { id: 'kumo-100', label: 'กระปุก 100g', servings: 'ชงได้ ~33 แก้ว', price: 820 }
+        { id: 'kumo-50', label: 'ซองซิป 50g', servings: 'ชงได้ ~15 แก้ว', price: 450 },
+        { id: 'kumo-100', label: 'กระปุก 100g', servings: 'ชงได้ ~30 แก้ว', price: 820 }
+      ]
+    },
+    {
+      id: 'kagari',
+      category: 'latte',
+      gradeLabel: 'Roasted · Low Caffeine',
+      jpTitle: 'KAGARI · 篝',
+      name: 'คางาริ — โฮจิฉะคั่วก้านชาอุจิ (Karigane)',
+      origin: 'Uji, Kyoto · Slow-Roasted Stems',
+      image: 'assets/hojicha-tea.webp',
+      imageAlt: 'ถ้วยชาโฮจิฉะสีอำพันอุ่นๆ คู่กับกระปุกชาสีดำด้านและก้านชาคั่วบนโต๊ะหิน',
+      shortDesc: 'ก้านชาคาริกาเนะคัดพิเศษคั่วไฟอ่อนจนได้กลิ่นคาราเมลและเฮเซลนัทอุ่นละมุน คาเฟอีนต่ำ ดื่มได้ทั้งร้อน เย็น และชงลาเต้ช่วงบ่าย-ค่ำ',
+      notes: ['คาราเมลคั่ว', 'เฮเซลนัท', 'คาเฟอีนต่ำ', 'ดื่มช่วงค่ำ'],
+      profile: { umami: 2, sweetness: 4, body: 4, astringency: 1 },
+      brewTip: 'ชงร้อนด้วยน้ำ 90°C ปริมาณ 150ml แช่ 45 วินาที หรือชงเข้มผสมนมโอ๊ตอุ่นได้หอมละมุน',
+      variants: [
+        { id: 'kagari-60', label: 'กระป๋อง 60g', servings: 'ชงได้ ~15 กา', price: 490 },
+        { id: 'kagari-120', label: 'รีฟิล 120g', servings: 'ชงได้ ~30 กา', price: 860 }
+      ]
+    },
+    {
+      id: 'shizuku',
+      category: 'loose',
+      gradeLabel: 'Shade-Grown · Loose Leaf',
+      jpTitle: 'SHIZUKU · 雫',
+      name: 'ชิซุคุ — เกียวคุโระยอดอ่อนอุจิ (Gyokuro)',
+      origin: 'Uji, Kyoto · Gokou Cultivar Loose Leaf',
+      image: 'assets/gyokuro-tea.webp',
+      imageAlt: 'กาน้ำชาเซรามิกคิวสุสีขาวและถ้วยชาเกียวคุโระสีเขียวมรกตใสพร้อมใบชาเข็มสีเขียวเข้ม',
+      shortDesc: 'ราชาแห่งชาใบญี่ปุ่นที่คลุมแสงนานกว่า 21 วัน ให้รสอูมามิหวานชุ่มคอลุ่มลึกดุจน้ำซุปดาชิ ชงซ้ำได้ถึง 3 น้ำในกาคิวสุ',
+      notes: ['อูมามิลุ่มลึก', 'หวานชุ่มคอ', 'ชงกา Kyusu', 'ชงได้ 3 น้ำ'],
+      profile: { umami: 5, sweetness: 5, body: 3, astringency: 1 },
+      brewTip: 'ใช้น้ำอุ่นอุณหภูมิต่ำ 55°C ปริมาณ 60ml ต่อใบชา 5g แช่ 90 วินาทีในน้ำแรก',
+      variants: [
+        { id: 'shizuku-50', label: 'กระป๋อง 50g', servings: 'ชงได้ ~10 กา (30 น้ำ)', price: 790 },
+        { id: 'shizuku-100', label: 'กระป๋อง 100g', servings: 'ชงได้ ~20 กา (60 น้ำ)', price: 1450 }
       ]
     },
     {
@@ -91,53 +127,92 @@
   const RECIPES = {
     usucha: {
       title: 'ชงเพียวแบบบาง (Usucha · 薄茶)',
-      specs: [
-        { value: '2g', label: 'ผงมัทฉะ (2 ช้อนฉะชากุ)' },
-        { value: '60 ml', label: 'น้ำกรองสะอาด' },
+      kicker: 'WHISKING TIMER · จับเวลาตีฟอง',
+      seconds: 20,
+      tip: 'ขยับข้อมือเป็นตัว W หรือ M เร็วๆ บนผิวน้ำเพื่อสร้างไมโครโฟมเนียนละเอียด',
+      buildSpecs: (n) => [
+        { value: `${2 * n}g`, label: `ผงมัทฉะ (${2 * n} ช้อนฉะชากุ)` },
+        { value: `${60 * n} ml`, label: 'น้ำกรองสะอาด' },
         { value: '78°C', label: 'อุณหภูมิน้ำ' },
         { value: '20 วินาที', label: 'เวลาตีฟอง' }
       ],
-      seconds: 20,
-      tip: 'ขยับข้อมือเป็นตัว W หรือ M เร็วๆ บนผิวน้ำเพื่อสร้างไมโครโฟมเนียนละเอียด',
-      steps: [
+      buildSteps: (n) => [
         'อุ่นชามชะวันด้วยน้ำร้อนแล้วเททิ้ง เช็ดให้แห้งเพื่อให้ชาคงอุณหภูมิได้ดี',
-        'ร่อนผงมัทฉะ 2 กรัมผ่านกระชอนตาถี่ลงในชาม เพื่อไม่ให้จับตัวเป็นก้อน',
-        'รินน้ำอุ่น 78°C ปริมาณ 60 มล. ลงไปเบาๆ (หลีกเลี่ยงน้ำเดือดเพราะจะทำให้ชาขม)',
+        `ร่อนผงมัทฉะ ${2 * n} กรัมผ่านกระชอนตาถี่ลงในชาม เพื่อไม่ให้จับตัวเป็นก้อน`,
+        `รินน้ำอุ่น 78°C ปริมาณ ${60 * n} มล. ลงไปเบาๆ (หลีกเลี่ยงน้ำเดือดเพราะจะทำให้ชาขม)`,
         'กดปุ่มจับเวลา 20 วินาที แล้วตีด้วยแปรงไม้ไผ่เป็นรูปตัว M/W เร็วๆ ก่อนผ่อนมือตีวนช้าๆ เก็บฟองละเอียด'
       ]
     },
     latte: {
       title: 'มัทฉะลาเต้เย็น (Iced Matcha Latte)',
-      specs: [
-        { value: '3.5g', label: 'ผงมัทฉะ (แนะนำ Kumo)' },
-        { value: '40 ml', label: 'น้ำอุ่นสำหรับตีช็อต' },
-        { value: '130 ml', label: 'นมโอ๊ต / นมสดเย็น' },
-        { value: '25 วินาที', label: 'เวลาตีช็อต' }
-      ],
+      kicker: 'SHOT WHISK TIMER · จับเวลาตีช็อต',
       seconds: 25,
       tip: 'ตีช็อตมัทฉะให้เข้มข้นและละลายเนียนทั่วถึงก่อนเทราดบนน้ำแข็งเพื่อให้แยกชั้นสวยงาม',
-      steps: [
-        'ร่อนผงมัทฉะ 3.5 กรัมลงในชาม เติมน้ำอุ่น 80°C ปริมาณ 40 มล.',
+      buildSpecs: (n) => [
+        { value: `${+(3.5 * n).toFixed(1)}g`, label: 'ผงมัทฉะ (แนะนำ Kumo)' },
+        { value: `${40 * n} ml`, label: 'น้ำอุ่น 80°C ตีช็อต' },
+        { value: `${130 * n} ml`, label: 'นมโอ๊ต / นมสดเย็น' },
+        { value: '25 วินาที', label: 'เวลาตีช็อต' }
+      ],
+      buildSteps: (n) => [
+        `ร่อนผงมัทฉะ ${+(3.5 * n).toFixed(1)} กรัมลงในชาม เติมน้ำอุ่น 80°C ปริมาณ ${40 * n} มล.`,
         'ตีด้วยแปรงไม้ไผ่ 25 วินาทีจนช็อตชาละลายเนียนและมีฟองบางๆ ด้านบน',
-        'ใส่น้ำแข็งเต็มแก้ว เทนมโอ๊ตหรือนมสดเย็น 130 มล. (เติมไซรัปเมเปิล 5–10 มล. หากชอบหวานนิดๆ)',
-        'ค่อยๆ รินช็อตมัทฉะผ่านหลังช้อนลงบนน้ำแข็ง จะได้ชั้นสีเขียวมรกตตัดสีขาวนวลอย่างสวยงาม'
+        `ใส่น้ำแข็งเต็มแก้ว เทนมโอ๊ตหรือนมสดเย็นรวม ${130 * n} มล. (เติมไซรัปเมเปิลตามชอบ)`,
+        'ค่อยๆ รินช็อตมัทฉะผ่านหลังช้อนลงบนน้ำแข็ง จะได้ชั้นสีเขียวมรกตตัดสีขาวนวลสวยงาม'
       ]
     },
     koicha: {
       title: 'ชงเข้มข้นแบบพิธีการ (Koicha · 濃茶)',
-      specs: [
-        { value: '4g', label: 'ผงมัทฉะ (แนะนำ Hikari)' },
-        { value: '30 ml', label: 'น้ำอุ่น' },
+      kicker: 'KNEADING TIMER · จับเวลานวดชา',
+      seconds: 30,
+      tip: 'สำหรับการชง Koicha ไม่ต้องตีให้เกิดฟอง แต่ใช้การคนและนวดช้าๆ ให้เนื้อเนียนเงาเหมือนช็อกโกแลตละลาย',
+      buildSpecs: (n) => [
+        { value: `${4 * n}g`, label: 'ผงมัทฉะ (แนะนำ Hikari)' },
+        { value: `${30 * n} ml`, label: 'น้ำอุ่น' },
         { value: '75°C', label: 'อุณหภูมิน้ำ' },
         { value: '30 วินาที', label: 'เวลานวดชา' }
       ],
-      seconds: 30,
-      tip: 'สำหรับการชง Koicha ไม่ต้องตีให้เกิดฟอง แต่ใช้การคนและนวดช้าๆ ให้เนื้อเนียนเงาเหมือนช็อกโกแลตละลาย',
-      steps: [
+      buildSteps: (n) => [
         'เลือกใช้มัทฉะเกรดพิธีการสูงสุดอย่าง Hikari เท่านั้น เพื่อให้ได้รสหวานอูมามิไม่ฝาด',
-        'ร่อนผงมัทฉะ 4 กรัมลงในชามอุ่น เติมน้ำอุ่น 75°C เพียงครึ่งหนึ่ง (15 มล.) ก่อน',
+        `ร่อนผงมัทฉะ ${4 * n} กรัมลงในชามอุ่น เติมน้ำอุ่น 75°C เพียงครึ่งหนึ่ง (${15 * n} มล.) ก่อน`,
         'ใช้แปรงค่อยๆ นวดวนช้าๆ จากก้นชามให้เนื้อชาเนียนเป็นครีมข้นเงา',
-        'เติมน้ำที่เหลืออีก 15 มล. แล้วคนเบาๆ ให้เข้ากัน ยกจิบทีละน้อยเพื่อสัมผัสรสอูมามิเต็มคำ'
+        `เติมน้ำที่เหลืออีก ${15 * n} มล. แล้วคนเบาๆ ให้เข้ากัน ยกจิบทีละน้อยเพื่อสัมผัสรสอูมามิเต็มคำ`
+      ]
+    },
+    hojicha: {
+      title: 'โฮจิฉะคั่วร้อน (Uji Karigane Hojicha)',
+      kicker: 'STEEPING TIMER · จับเวลาแช่ชา',
+      seconds: 45,
+      tip: 'ใช้น้ำร้อน 90°C เพื่อปลุกกลิ่นหอมคาราเมลและถั่วคั่วจากก้านชาคาริกาเนะอย่างเต็มที่',
+      buildSpecs: (n) => [
+        { value: `${4 * n}g`, label: 'ก้านชาโฮจิฉะ Kagari' },
+        { value: `${150 * n} ml`, label: 'น้ำร้อนสะอาด' },
+        { value: '90°C', label: 'อุณหภูมิน้ำ' },
+        { value: '45 วินาที', label: 'เวลาแช่ชา' }
+      ],
+      buildSteps: (n) => [
+        `ตักก้านชาโฮจิฉะ Kagari ปริมาณ ${4 * n} กรัมใส่กาน้ำชาที่มีตะแกรงกรอง`,
+        `รินน้ำร้อน 90°C ปริมาณ ${150 * n} มล. ลงไปให้ท่วมใบชาเพื่อปลุกกลิ่นหอมคั่ว`,
+        'ปิดฝากาและกดจับเวลา 45 วินาที ไม่ควรแช่นานเกินไปเพื่อคงความนุ่มละมุน',
+        'รินชาออกจนหยดสุดท้ายลงถ้วยอุ่น ดื่มผ่อนคลายได้ทั้งช่วงบ่ายและก่อนนอน (ชงซ้ำน้ำสองได้อีก 20 วินาที)'
+      ]
+    },
+    gyokuro: {
+      title: 'เกียวคุโระชงกาคิวสุ (Uji Gyokuro)',
+      kicker: 'INFUSION TIMER · จับเวลาชงชาใบ',
+      seconds: 90,
+      tip: 'หัวใจของเกียวคุโระคือน้ำอุณหภูมิต่ำ 55°C เพื่อสกัดกรดอะมิโน L-Theanine ให้ได้รสหวานอูมามิบริสุทธิ์',
+      buildSpecs: (n) => [
+        { value: `${5 * n}g`, label: 'ใบชาเกียวคุโระ Shizuku' },
+        { value: `${60 * n} ml`, label: 'น้ำอุ่นอุณหภูมิต่ำ' },
+        { value: '55°C', label: 'อุณหภูมิน้ำ' },
+        { value: '90 วินาที', label: 'เวลาแช่น้ำแรก' }
+      ],
+      buildSteps: (n) => [
+        `พักน้ำต้มสุกในถ้วยพักน้ำจนอุณหภูมิลดลงเหลือ 55°C (ปริมาณ ${60 * n} มล.)`,
+        `ใส่ใบชาเกียวคุโระ Shizuku ${5 * n} กรัมลงในกา Kyusu แล้วค่อยๆ รินน้ำอุ่นลงไป`,
+        'กดจับเวลา 90 วินาที ปล่อยให้ยอดอ่อนคลี่ใบออกอย่างช้าๆ โดยไม่ต้องเขย่ากา',
+        'รินแบ่งสลับทีละน้อยจนหยดสุดท้าย (Golden Drop) และสามารถชงซ้ำน้ำที่ 2–3 ด้วยน้ำ 65°C นาน 30 วินาที'
       ]
     }
   };
@@ -145,10 +220,13 @@
   // Application State
   const state = {
     filter: 'all',
+    searchQuery: '',
     selectedVariants: {
       hikari: 'hikari-30',
       suisei: 'suisei-30',
       kumo: 'kumo-50',
+      kagari: 'kagari-60',
+      shizuku: 'shizuku-50',
       'ritual-set': 'set-kuro'
     },
     finder: {
@@ -156,6 +234,7 @@
       flavor: 'umami'
     },
     recipe: 'usucha',
+    servings: 1,
     timer: {
       total: 20,
       remaining: 20,
@@ -169,22 +248,21 @@
     lastOrder: null
   };
 
-  // Safe localStorage persistence
   function loadCart() {
     try {
-      const raw = window.localStorage.getItem('mnc_cart_v1');
+      const raw = window.localStorage.getItem('mnc_cart_v2');
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) state.cart = parsed;
       }
     } catch (_) {
-      // Ignore storage access restrictions in sandboxed iframes
+      // Ignore storage restrictions
     }
   }
 
   function saveCart() {
     try {
-      window.localStorage.setItem('mnc_cart_v1', JSON.stringify(state.cart));
+      window.localStorage.setItem('mnc_cart_v2', JSON.stringify(state.cart));
     } catch (_) {
       // Ignore storage errors
     }
@@ -202,7 +280,6 @@
     return product.variants.find((v) => v.id === variantId) || product.variants[0];
   }
 
-  // Toast Notification
   let toastTimeout = null;
   function showToast(message) {
     const el = document.getElementById('toast');
@@ -216,15 +293,37 @@
   }
 
   // =========================================================================
-  // 1. Render Product Catalog
+  // 1. Render Product Catalog (Category + Live Search)
   // =========================================================================
   function renderProducts() {
     const grid = document.getElementById('product-grid');
+    const countEl = document.getElementById('collection-count');
     if (!grid) return;
 
-    const list = state.filter === 'all'
-      ? PRODUCTS
-      : PRODUCTS.filter((p) => p.category === state.filter);
+    const query = state.searchQuery.trim().toLowerCase();
+    const list = PRODUCTS.filter((p) => {
+      const matchesCat = state.filter === 'all' || p.category === state.filter;
+      if (!matchesCat) return false;
+      if (!query) return true;
+      const haystack = [p.name, p.jpTitle, p.origin, p.shortDesc, p.gradeLabel, ...p.notes]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(query);
+    });
+
+    if (countEl) {
+      countEl.textContent = `แสดง ${list.length} จาก ${PRODUCTS.length} รายการ`;
+    }
+
+    if (list.length === 0) {
+      grid.innerHTML = `
+        <div class="product-empty">
+          <p style="margin: 0 0 0.85rem;">ไม่พบชาที่ตรงกับคำค้นหา “${state.searchQuery.replace(/</g, '&lt;')}”</p>
+          <button type="button" class="btn btn--secondary btn--sm" id="reset-search-btn">ล้างคำค้นหาทั้งหมด</button>
+        </div>
+      `;
+      return;
+    }
 
     grid.innerHTML = list
       .map((product) => {
@@ -287,7 +386,7 @@
                   class="btn btn--secondary btn--sm"
                   data-action="open-modal"
                   data-product="${product.id}"
-                >โปรไฟล์รสชาติ</button>
+                >โปรไฟล์ชา</button>
               </div>
             </div>
           </article>
@@ -297,7 +396,7 @@
   }
 
   // =========================================================================
-  // 2. Matcha Finder Recommendation
+  // 2. Tea Sommelier Finder Recommendation
   // =========================================================================
   function computeRecommendation() {
     const { style, flavor } = state.finder;
@@ -306,6 +405,20 @@
         productId: 'ritual-set',
         variantId: 'set-kuro',
         reason: 'เริ่มต้นง่ายที่สุดในกล่องเดียว ได้ครบทั้งชามเซรามิก แปรงไม้ไผ่ 100 ซี่ และมัทฉะเกรดพิธีการ Suisei ให้ลองชงได้ทันที'
+      };
+    }
+    if (style === 'loose') {
+      if (flavor === 'bold') {
+        return {
+          productId: 'kagari',
+          variantId: 'kagari-60',
+          reason: 'Kagari โฮจิฉะคั่วก้านชาอุจิ หอมคาราเมลและเฮเซลนัทอุ่นละมุน คาเฟอีนต่ำ ดื่มผ่อนคลายได้แม้ช่วงเย็น'
+        };
+      }
+      return {
+        productId: 'shizuku',
+        variantId: 'shizuku-50',
+        reason: 'Shizuku เกียวคุโระยอดอ่อนคลุมแสง มอบรสอูมามิหวานชุ่มคอ ชงผ่านกาคิวสุด้วยน้ำ 55°C ได้ถึง 3 น้ำ'
       };
     }
     if (style === 'latte') {
@@ -322,7 +435,6 @@
         reason: 'Suisei ให้รสหวานละมุนและสีเขียวสด ชงเป็นมัทฉะลาเต้โทนไลท์นุ่มนวล และยังชงเพียวในวันที่อยากดื่มชาใสได้ด้วย'
       };
     }
-    // style === 'pure'
     if (flavor === 'umami') {
       return {
         productId: 'hikari',
@@ -344,6 +456,16 @@
     };
   }
 
+  function renderProfileBar(label, value) {
+    return `
+      <div class="bar-row">
+        <span>${label}</span>
+        <div class="bar-track"><div class="bar-fill" style="width: ${value * 20}%;"></div></div>
+        <span style="text-align: right; color: var(--mnc-ink-muted);">${value}/5</span>
+      </div>
+    `;
+  }
+
   function renderFinderResult() {
     const container = document.getElementById('finder-result');
     if (!container) return;
@@ -353,30 +475,44 @@
     const variant = getVariant(product, rec.variantId);
 
     container.innerHTML = `
-      <span class="finder-result-kicker">แนะนำสำหรับคุณ · RECOMMENDED</span>
+      <span class="finder-result-kicker">แนะนำสำหรับคุณ · SOMMELIER PICK</span>
       <div class="finder-result-head">
-        <img class="finder-result-thumb" src="${product.image}" alt="${product.imageAlt}" width="72" height="72" />
+        <img class="finder-result-thumb" src="${product.image}" alt="${product.imageAlt}" width="68" height="68" />
         <div>
           <h3 class="finder-result-title">${product.name}</h3>
           <span class="finder-result-price">${variant.label} · ${formatTHB(variant.price)}</span>
         </div>
       </div>
       <p class="finder-result-reason">${rec.reason}</p>
-      <button
-        type="button"
-        class="btn btn--primary btn--sm btn--full"
-        id="finder-add-btn"
-        data-action="add-to-cart"
-        data-product="${product.id}"
-        data-variant="${variant.id}"
-      >เพิ่ม ${product.jpTitle.split('·')[0].trim()} ลงตะกร้า</button>
+      <div class="finder-mini-bars">
+        ${renderProfileBar('ความอูมามิ', product.profile.umami)}
+        ${renderProfileBar('ความหวาน', product.profile.sweetness)}
+        ${renderProfileBar('ความเข้มบอดี้', product.profile.body)}
+      </div>
+      <div class="finder-actions">
+        <button
+          type="button"
+          class="btn btn--primary btn--sm"
+          style="flex: 1;"
+          id="finder-add-btn"
+          data-action="add-to-cart"
+          data-product="${product.id}"
+          data-variant="${variant.id}"
+        >เพิ่ม ${product.jpTitle.split('·')[0].trim()} ลงตะกร้า</button>
+        <button
+          type="button"
+          class="btn btn--secondary btn--sm"
+          data-action="open-modal"
+          data-product="${product.id}"
+        >ดูรายละเอียด</button>
+      </div>
     `;
   }
 
   // =========================================================================
-  // 3. Brewing Ritual & Interactive Whisk Timer
+  // 3. Brewing Ritual Studio, Cup Scaler & Live Timer
   // =========================================================================
-  const RING_CIRCUMFERENCE = 2 * Math.PI * 75; // r=75 -> ~471.24
+  const RING_CIRCUMFERENCE = 2 * Math.PI * 75;
 
   function stopTimer() {
     if (state.timer.intervalId) {
@@ -402,7 +538,7 @@
       status.textContent = 'ครบเวลาแล้ว พร้อมเสิร์ฟ!';
       startBtn.textContent = 'จับเวลาอีกครั้ง';
     } else if (state.timer.running) {
-      status.textContent = 'กำลังตีฟอง...';
+      status.textContent = 'กำลังจับเวลา...';
       startBtn.textContent = 'หยุดชั่วคราว';
     } else if (state.timer.remaining < state.timer.total) {
       status.textContent = 'พักชั่วคราว';
@@ -413,13 +549,17 @@
     }
   }
 
-  function renderRecipe() {
+  function renderRecipe(resetCountdown = true) {
     const card = document.getElementById('ritual-recipe-card');
     const tipEl = document.getElementById('timer-tip');
+    const kickerEl = document.getElementById('timer-kicker');
     if (!card) return;
 
     const recipe = RECIPES[state.recipe];
-    const specsHtml = recipe.specs
+    const specs = recipe.buildSpecs(state.servings);
+    const steps = recipe.buildSteps(state.servings);
+
+    const specsHtml = specs
       .map(
         (s) => `
           <div class="spec-cell">
@@ -430,7 +570,7 @@
       )
       .join('');
 
-    const stepsHtml = recipe.steps
+    const stepsHtml = steps
       .map(
         (step, i) => `
           <li>
@@ -442,17 +582,20 @@
       .join('');
 
     card.innerHTML = `
-      <h3 class="product-name" style="margin-bottom: 1.15rem;">${recipe.title}</h3>
+      <h3 class="product-name" style="margin-bottom: 1.15rem;">${recipe.title} · ${state.servings} แก้ว</h3>
       <div class="ritual-specs">${specsHtml}</div>
       <ol class="ritual-steps">${stepsHtml}</ol>
     `;
 
     if (tipEl) tipEl.textContent = recipe.tip;
+    if (kickerEl) kickerEl.textContent = recipe.kicker;
 
-    stopTimer();
-    state.timer.total = recipe.seconds;
-    state.timer.remaining = recipe.seconds;
-    updateTimerUI();
+    if (resetCountdown) {
+      stopTimer();
+      state.timer.total = recipe.seconds;
+      state.timer.remaining = recipe.seconds;
+      updateTimerUI();
+    }
   }
 
   function toggleTimer() {
@@ -473,7 +616,7 @@
       state.timer.remaining = Math.max(0, state.timer.remaining - 1);
       if (state.timer.remaining === 0) {
         stopTimer();
-        showToast('ครบเวลาตีชาแล้ว! ฟองมัทฉะพร้อมดื่มครับ');
+        showToast('ครบเวลาชงชาแล้ว! พร้อมยกเสิร์ฟครับ');
       }
       updateTimerUI();
     }, 1000);
@@ -576,7 +719,8 @@
   }
 
   function renderCart() {
-    const countBadge = document.getElementById('header-cart-count');
+    const headerBadge = document.getElementById('header-cart-count');
+    const mobileBadge = document.getElementById('mobile-cart-count');
     const shippingBar = document.getElementById('shipping-bar');
     const body = document.getElementById('drawer-body');
     const footer = document.getElementById('drawer-footer');
@@ -584,11 +728,11 @@
 
     const { subtotal, shipping, discount, total, totalQty } = getCartTotals();
 
-    if (countBadge) countBadge.textContent = String(totalQty);
+    if (headerBadge) headerBadge.textContent = String(totalQty);
+    if (mobileBadge) mobileBadge.textContent = String(totalQty);
 
     if (!shippingBar || !body || !footer || !title) return;
 
-    // Shipping Progress Bar
     if (state.drawerMode === 'receipt') {
       shippingBar.style.display = 'none';
     } else {
@@ -607,7 +751,6 @@
       `;
     }
 
-    // Mode 1: Order Receipt
     if (state.drawerMode === 'receipt' && state.lastOrder) {
       const esc = (str) =>
         String(str)
@@ -627,9 +770,9 @@
             จัดส่งไปที่: ${esc(state.lastOrder.address)}
           </p>
           <p class="receipt-demo-note">
-            * หน้านี้เป็นระบบจำลองการสั่งซื้อสำหรับเดโมเว็บไซต์ (ไม่มีการตัดเงินจริง)
+            * หน้านี้เป็นระบบจำลองการสั่งซื้อสำหรับต้นแบบเว็บไซต์ (ไม่มีการตัดเงินจริง)
           </p>
-          <button type="button" class="btn btn--primary btn--full" id="receipt-done-btn">เลือกชมสินค้าต่อ</button>
+          <button type="button" class="btn btn--primary btn--full" id="receipt-done-btn">เลือกชมชาต่อ</button>
         </div>
       `;
       footer.innerHTML = '';
@@ -639,7 +782,6 @@
 
     footer.style.display = 'block';
 
-    // Mode 2: Checkout Form
     if (state.drawerMode === 'checkout') {
       title.textContent = 'กรอกข้อมูลจัดส่ง';
       body.innerHTML = `
@@ -691,14 +833,13 @@
       return;
     }
 
-    // Mode 3: Cart View
     title.textContent = `ตะกร้าสินค้า (${totalQty})`;
 
     if (state.cart.length === 0) {
       body.innerHTML = `
         <div class="cart-empty">
           <p>ยังไม่มีสินค้าในตะกร้าของคุณ</p>
-          <button type="button" class="btn btn--primary btn--sm" id="empty-browse-btn">เลือกชมมัทฉะเลย</button>
+          <button type="button" class="btn btn--primary btn--sm" id="empty-browse-btn">สำรวจคลังชาเลย</button>
         </div>
       `;
       footer.style.display = 'none';
@@ -798,14 +939,6 @@
 
     const activeVariant = getVariant(product, state.selectedVariants[product.id]);
 
-    const barItem = (label, value) => `
-      <div class="bar-row">
-        <span>${label}</span>
-        <div class="bar-track"><div class="bar-fill" style="width: ${value * 20}%;"></div></div>
-        <span style="text-align: right; color: var(--mnc-ink-muted);">${value}/5</span>
-      </div>
-    `;
-
     panel.innerHTML = `
       <div class="modal-grid">
         <img class="modal-img" src="${product.image}" alt="${product.imageAlt}" />
@@ -822,10 +955,10 @@
           <p class="product-desc">${product.shortDesc}</p>
 
           <div class="profile-bars">
-            ${barItem('ความอูมามิ', product.profile.umami)}
-            ${barItem('ความหวานละมุน', product.profile.sweetness)}
-            ${barItem('บอดี้เข้มข้น', product.profile.body)}
-            ${barItem('ความฝาด', product.profile.astringency)}
+            ${renderProfileBar('ความอูมามิ', product.profile.umami)}
+            ${renderProfileBar('ความหวานละมุน', product.profile.sweetness)}
+            ${renderProfileBar('บอดี้เข้มข้น', product.profile.body)}
+            ${renderProfileBar('ความฝาด', product.profile.astringency)}
           </div>
 
           <p style="font-size: 0.85rem; color: var(--mnc-ink-soft); margin: 0;">
@@ -861,20 +994,44 @@
   }
 
   // =========================================================================
-  // 6. Event Binding & Initialization
+  // 6. Scroll Progress & Scroll-Spy Active Navigation
+  // =========================================================================
+  function initScrollTracking() {
+    const header = document.getElementById('site-header');
+    const progressEl = document.getElementById('scroll-progress');
+    const sections = ['top', 'collection', 'tasting', 'origin', 'ritual', 'reviews']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    const updateOnScroll = () => {
+      const y = window.scrollY;
+      if (header) header.classList.toggle('is-scrolled', y > 12);
+
+      if (progressEl) {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (y / docHeight) * 100) : 0;
+        progressEl.style.width = `${pct}%`;
+      }
+
+      let activeId = 'top';
+      for (const sec of sections) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 160) activeId = sec.id;
+      }
+
+      document.querySelectorAll('[data-nav-section]').forEach((link) => {
+        link.classList.toggle('is-active', link.dataset.navSection === activeId);
+      });
+    };
+
+    window.addEventListener('scroll', updateOnScroll, { passive: true });
+    updateOnScroll();
+  }
+
+  // =========================================================================
+  // 7. Event Binding & Initialization
   // =========================================================================
   function initEvents() {
-    // Sticky header shadow
-    const header = document.getElementById('site-header');
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (header) header.classList.toggle('is-scrolled', window.scrollY > 12);
-      },
-      { passive: true }
-    );
-
-    // Mobile Menu Toggle
     const menuBtn = document.getElementById('mobile-menu-btn');
     const mobileNav = document.getElementById('mobile-nav');
     if (menuBtn && mobileNav) {
@@ -887,6 +1044,15 @@
           mobileNav.classList.remove('is-open');
           menuBtn.setAttribute('aria-expanded', 'false');
         });
+      });
+    }
+
+    // Search input
+    const searchInput = document.getElementById('tea-search-input');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderProducts();
       });
     }
 
@@ -924,6 +1090,17 @@
       renderFinderResult();
     });
 
+    // Servings scaler pills
+    document.getElementById('servings-pills')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-servings]');
+      if (!btn) return;
+      state.servings = Number(btn.dataset.servings) || 1;
+      document.querySelectorAll('#servings-pills .serving-pill').forEach((b) => {
+        b.classList.toggle('is-active', b === btn);
+      });
+      renderRecipe(false);
+    });
+
     // Ritual recipe tabs
     document.querySelectorAll('.ritual-tabs [data-recipe]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -933,7 +1110,7 @@
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-selected', String(active));
         });
-        renderRecipe();
+        renderRecipe(true);
       });
     });
 
@@ -943,6 +1120,7 @@
 
     // Cart & Modal open/close triggers
     document.getElementById('cart-open-btn')?.addEventListener('click', openCartDrawer);
+    document.getElementById('mobile-cart-open-btn')?.addEventListener('click', openCartDrawer);
     document.getElementById('cart-close-btn')?.addEventListener('click', closeCartDrawer);
     document.getElementById('backdrop')?.addEventListener('click', () => {
       closeCartDrawer();
@@ -956,12 +1134,25 @@
       }
     });
 
-    // Delegated clicks for products, finder CTA, cart drawer, and modal
+    // Delegated button actions
     document.addEventListener('click', (e) => {
       const target = e.target.closest('button');
       if (!target) return;
 
       const action = target.dataset.action;
+
+      if (target.id === 'reset-search-btn') {
+        state.searchQuery = '';
+        state.filter = 'all';
+        if (searchInput) searchInput.value = '';
+        document.querySelectorAll('.filter-bar [data-filter]').forEach((b) => {
+          const active = b.dataset.filter === 'all';
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        renderProducts();
+        return;
+      }
 
       if (action === 'select-variant') {
         state.selectedVariants[target.dataset.product] = target.dataset.variant;
@@ -1073,7 +1264,7 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
     els.forEach((el) => observer.observe(el));
   }
@@ -1082,8 +1273,9 @@
   loadCart();
   renderProducts();
   renderFinderResult();
-  renderRecipe();
+  renderRecipe(true);
   renderCart();
   initEvents();
+  initScrollTracking();
   initScrollReveal();
 })();

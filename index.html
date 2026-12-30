@@ -2,37 +2,45 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MORI NO CHA (森の茶) — มัทฉะแท้เกรดพิธีการจากอุจิ เกียวโต โม่หินสดทุกกระปุก</title>
-  <meta name="description" content="คัดสรรมัทฉะแท้เก็บเกี่ยวฤดูแรก (First Harvest) จากเมืองอุจิ จังหวัดเกียวโต โม่หินแกรนิตช้าๆ อูมามิเข้มข้น ไม่ขมฝาด พร้อมชุดอุปกรณ์ชงชาและบริการจัดส่งควบคุมอุณหภูมิทั่วไทย" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MORI NO CHA (森の茶) — Modern Japanese Tea House · มัทฉะ โฮจิฉะ และเกียวคุโระแท้จากอุจิ</title>
+  <meta name="description" content="ต้นแบบเว็บ Responsive UX/UI แนวโมเดิร์นสำหรับบ้านชาญี่ปุ่น คัดสรรมัทฉะเกรดพิธีการ โฮจิฉะคั่วหอม และเกียวคุโระฤดูแรกจากเมืองอุจิ เกียวโต พร้อมระบบช่วยเลือกชา คำนวณสูตรชง และจับเวลาตีชาแบบอินเทอร์แอกทีฟ" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23275336'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FAF9F6' font-family='serif' font-size='34'%3E%E6%A3%AE%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Scroll Reading Progress -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
   <!-- Announcement Bar -->
   <div class="announcement-bar" role="region" aria-label="โปรโมชันพิเศษ">
-    รอบเก็บเกี่ยวฤดูแรก (Ichibancha) เข้าใหม่จากอุจิ · ส่งฟรีเมื่อสั่งครบ ฿1,200 · ใช้โค้ด <strong>FIRST10</strong> ลด 10%
+    <span>รอบเก็บเกี่ยวฤดูแรก (Ichibancha) เข้าใหม่จากอุจิ</span>
+    <span class="announcement-sep" aria-hidden="true">·</span>
+    <span>ส่งฟรีเมื่อสั่งครบ ฿1,200</span>
+    <span class="announcement-sep" aria-hidden="true">·</span>
+    <span>โค้ด <strong>FIRST10</strong> ลด 10%</span>
   </div>
 
-  <!-- Sticky Navigation Header -->
+  <!-- Sticky Glassmorphic Navigation Header -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="MORI NO CHA หน้าหลัก">
         <span class="brand-seal" aria-hidden="true">森</span>
         <span class="brand-text">
           <span class="brand-name">MORI NO CHA</span>
-          <span class="brand-sub">UJI KYOTO · 宇治抹茶</span>
+          <span class="brand-sub">UJI KYOTO · MODERN TEA HOUSE</span>
         </span>
       </a>
 
       <nav class="nav-desktop" aria-label="เมนูหลัก">
-        <a href="#collection" class="nav-link">คัดสรรชา</a>
-        <a href="#tasting" class="nav-link">เปรียบเทียบรสชาติ</a>
-        <a href="#origin" class="nav-link">แหล่งปลูกอุจิ</a>
-        <a href="#ritual" class="nav-link">วิธีชง &amp; จับเวลา</a>
-        <a href="#reviews" class="nav-link">รีวิว &amp; FAQ</a>
+        <a href="#collection" class="nav-link" data-nav-section="collection">คลังชา</a>
+        <a href="#tasting" class="nav-link" data-nav-section="tasting">ช่วยเลือกชา</a>
+        <a href="#origin" class="nav-link" data-nav-section="origin">แหล่งปลูกอุจิ</a>
+        <a href="#ritual" class="nav-link" data-nav-section="ritual">สูตรชง &amp; จับเวลา</a>
+        <a href="#reviews" class="nav-link" data-nav-section="reviews">รีวิว &amp; FAQ</a>
       </nav>
 
       <div class="header-actions">
@@ -42,7 +50,7 @@
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <path d="M16 10a4 4 0 0 1-8 0"></path>
           </svg>
-          <span>ตะกร้า</span>
+          <span class="cart-trigger-label">ตะกร้า</span>
           <span class="cart-count" id="header-cart-count">0</span>
         </button>
 
@@ -58,44 +66,44 @@
 
     <nav class="nav-mobile" id="mobile-nav" aria-label="เมนูมือถือ">
       <div class="nav-mobile-list">
-        <a href="#collection">คัดสรรชา (Collection)</a>
-        <a href="#tasting">ช่วยเลือกมัทฉะ &amp; ตารางรสชาติ</a>
-        <a href="#origin">เรื่องราวแหล่งปลูกอุจิ</a>
-        <a href="#ritual">วิธีชง &amp; ตัวจับเวลาตีชา</a>
+        <a href="#collection">คลังชา &amp; อุปกรณ์ชง (Collection)</a>
+        <a href="#tasting">Tea Sommelier &amp; ตารางเปรียบเทียบรสชาติ</a>
+        <a href="#origin">เรื่องราวแหล่งปลูกอุจิ เกียวโต</a>
+        <a href="#ritual">สูตรชงชาอัจฉริยะ &amp; ตัวจับเวลา</a>
         <a href="#reviews">รีวิวลูกค้า &amp; คำถามที่พบบ่อย</a>
       </div>
     </nav>
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
+    <!-- Asymmetric Editorial Hero Section -->
     <section class="hero" aria-labelledby="hero-heading">
       <div class="container hero-grid">
         <div class="hero-content">
-          <div class="eyebrow">UJI, KYOTO · FIRST HARVEST</div>
+          <div class="eyebrow">UJI, KYOTO · FIRST HARVEST 2026</div>
           <h1 class="hero-title" id="hero-heading">
-            มัทฉะแท้จากอุจิ<br />
-            <em>โม่หินสด</em> ทุกกระปุก
+            ศิลปะแห่งชาญี่ปุ่น<br />
+            <em>คัดสรรสดใหม่</em> จากอุจิ
           </h1>
           <p class="hero-lead">
-            คัดสรรใบชาเท็นฉะฤดูแรกที่คลุมแสงแดดนาน 21 วันก่อนเก็บเกี่ยว เพื่อดึงความอูมามิและสีเขียวมรกตธรรมชาติให้เด่นชัด โม่ด้วยโม่หินแกรนิตอย่างช้าๆ ส่งตรงจากเกียวโตถึงถ้วยชาในเช้าวันใหม่ของคุณ
+            สัมผัสรสชาติชาญี่ปุ่นแท้ตั้งแต่มัทฉะโม่หินเกรดพิธีการ โฮจิฉะคั่วก้านชาหอมกรุ่น ไปจนถึงยอดอ่อนเกียวคุโระคลุมแสง 21 วัน ออกแบบประสบการณ์เลือกชาและชงชาให้เรียบง่ายในทุกหน้าจอ
           </p>
           <div class="hero-actions">
-            <a href="#collection" class="btn btn--primary" id="hero-shop-cta">เลือกชมมัทฉะ</a>
-            <a href="#tasting" class="btn btn--secondary" id="hero-finder-cta">ช่วยเลือกรสที่ใช่</a>
+            <a href="#collection" class="btn btn--primary" id="hero-shop-cta">สำรวจคลังชา</a>
+            <a href="#tasting" class="btn btn--secondary" id="hero-finder-cta">ค้นหาชาที่เหมาะกับคุณ</a>
           </div>
           <div class="hero-provenance">
             <div class="provenance-item">
               <span class="provenance-value">100% อุจิ</span>
-              <span class="provenance-label">เก็บเกี่ยวฤดูแรก ไม่มีน้ำตาลหรือสีผสม</span>
+              <span class="provenance-label">เก็บเกี่ยวฤดูแรก ปราศจากน้ำตาลและสีผสม</span>
             </div>
             <div class="provenance-item">
               <span class="provenance-value">40g / ชม.</span>
               <span class="provenance-label">โม่หินแกรนิตช้าๆ รักษากลิ่นหอมสด</span>
             </div>
             <div class="provenance-item">
-              <span class="provenance-value">Cold Chain</span>
-              <span class="provenance-label">เก็บรักษาในห้องเย็น 4°C ก่อนจัดส่ง</span>
+              <span class="provenance-value">4°C Cold Chain</span>
+              <span class="provenance-label">ควบคุมความเย็นตั้งแต่เกียวโตถึงมือคุณ</span>
             </div>
           </div>
         </div>
@@ -103,30 +111,52 @@
         <figure class="hero-media">
           <div class="hero-frame">
             <img src="assets/hero-matcha.webp" alt="มัทฉะอุจิเกรดพิธีการตีฟองเนียนละเอียดสีเขียวมรกตในชามเซรามิกสีดำคู่กับแปรงไม้ไผ่ฉะเซ็น" width="1040" height="780" />
+            <div class="hero-float-card">
+              <div class="hero-float-head">
+                <span class="hero-float-kicker">SIGNATURE HARVEST</span>
+                <span class="hero-float-jp">一番茶 · 宇治</span>
+              </div>
+              <div class="hero-float-title">Hikari · Samidori Single Cultivar</div>
+              <div class="hero-float-metrics">
+                <span><strong>78°C</strong> อุณหภูมิชง</span>
+                <span><strong>21 วัน</strong> คลุมแสง</span>
+                <span><strong>Umami 5/5</strong></span>
+              </div>
+            </div>
           </div>
-          <figcaption class="hero-caption">
-            <span>Hikari · Samidori Single Cultivar (Usucha)</span>
-            <span class="hero-caption-jp">一番茶 · 宇治</span>
-          </figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- Product Collection Section -->
+    <!-- Curated Tea Collection Section -->
     <section class="section section--alt" id="collection" aria-labelledby="collection-heading">
       <div class="container">
         <div class="section-header section-header--split">
           <div>
-            <div class="eyebrow">CURATED COLLECTION</div>
-            <h2 class="section-title" id="collection-heading">คัดสรรชาและอุปกรณ์ชง</h2>
-            <p class="section-lead">เลือกขนาดกระปุกที่ต้องการได้ทันที บรรจุในกระป๋องทึบแสงซีลไนโตรเจนเพื่อคงความสดใหม่จนถึงคำสุดท้าย</p>
+            <div class="eyebrow">CURATED TEA COLLECTION</div>
+            <h2 class="section-title" id="collection-heading">คลังชาญี่ปุ่นและอุปกรณ์ชง</h2>
+            <p class="section-lead">เลือกชมตามประเภทชาหรือค้นหาจากโทนกลิ่นที่ชอบ ทุกกระปุกบรรจุในภาชนะทึบแสงซีลไนโตรเจน</p>
           </div>
+          <div class="collection-controls">
+            <label class="search-wrap" for="tea-search-input">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="tea-search-input" class="search-input" placeholder="ค้นหาชา สายพันธุ์ หรือโทนกลิ่น..." autocomplete="off" />
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-toolbar">
           <div class="filter-bar" role="tablist" aria-label="กรองหมวดหมู่สินค้า">
-            <button type="button" class="filter-btn is-active" data-filter="all" id="filter-all" role="tab" aria-selected="true">ทั้งหมด</button>
-            <button type="button" class="filter-btn" data-filter="ceremonial" id="filter-ceremonial" role="tab" aria-selected="false">เกรดพิธีการ</button>
-            <button type="button" class="filter-btn" data-filter="latte" id="filter-latte" role="tab" aria-selected="false">สำหรับลาเต้</button>
+            <button type="button" class="filter-btn is-active" data-filter="all" id="filter-all" role="tab" aria-selected="true">ทั้งหมด (6)</button>
+            <button type="button" class="filter-btn" data-filter="ceremonial" id="filter-ceremonial" role="tab" aria-selected="false">มัทฉะพิธีการ</button>
+            <button type="button" class="filter-btn" data-filter="latte" id="filter-latte" role="tab" aria-selected="false">ลาเต้ &amp; ชาคั่ว</button>
+            <button type="button" class="filter-btn" data-filter="loose" id="filter-loose" role="tab" aria-selected="false">ชาใบเกียวคุโระ</button>
             <button type="button" class="filter-btn" data-filter="teaware" id="filter-teaware" role="tab" aria-selected="false">อุปกรณ์ชงชา</button>
           </div>
+          <span class="collection-meta" id="collection-count" aria-live="polite">แสดง 6 รายการ</span>
         </div>
 
         <div class="product-grid" id="product-grid">
@@ -135,32 +165,33 @@
       </div>
     </section>
 
-    <!-- Interactive Matcha Finder & Tasting Comparison -->
+    <!-- Interactive Tea Sommelier & Responsive Tasting Matrix -->
     <section class="section" id="tasting" aria-labelledby="tasting-heading">
       <div class="container">
         <div class="section-header">
-          <div class="eyebrow">TASTING GUIDE</div>
-          <h2 class="section-title" id="tasting-heading">เลือกมัทฉะให้ตรงกับรสนิยมของคุณ</h2>
-          <p class="section-lead">ตอบคำถามสั้นๆ 2 ข้อ เพื่อค้นหาโทนรสชาติที่เหมาะกับแก้วโปรดของคุณ หรือเปรียบเทียบโปรไฟล์รสชาติของแต่ละตัวด้านล่าง</p>
+          <div class="eyebrow">TEA SOMMELIER GUIDE</div>
+          <h2 class="section-title" id="tasting-heading">ค้นหาชาที่ตรงกับรสนิยมของคุณ</h2>
+          <p class="section-lead">ตอบคำถามสั้นๆ 2 ข้อ เพื่อรับคำแนะนำพร้อมกราฟโปรไฟล์รสชาติ หรือเปรียบเทียบชาทุกสายพันธุ์ในตารางด้านล่าง</p>
         </div>
 
         <div class="finder-box reveal" id="matcha-finder">
           <div class="finder-questions">
             <div class="finder-step">
-              <p class="finder-question">1. ปกติคุณชอบชงมัทฉะแบบไหนบ่อยที่สุด?</p>
+              <p class="finder-question">1. คุณอยากดื่มชาสไตล์ไหนมากที่สุด?</p>
               <div class="finder-choices" id="finder-style-choices">
-                <button type="button" class="choice-pill is-active" data-style="pure">ชงเพียวกับน้ำ (Clear / Usucha)</button>
-                <button type="button" class="choice-pill" data-style="latte">ชงมัทฉะลาเต้ใส่นม</button>
-                <button type="button" class="choice-pill" data-style="starter">มือใหม่ อยากได้ครบเซ็ตพร้อมชง</button>
+                <button type="button" class="choice-pill is-active" data-style="pure">ชงเพียวมัทฉะ (Usucha)</button>
+                <button type="button" class="choice-pill" data-style="latte">มัทฉะลาเต้ใส่นม</button>
+                <button type="button" class="choice-pill" data-style="loose">ชาใบชงกาน้ำร้อน / คั่วหอม</button>
+                <button type="button" class="choice-pill" data-style="starter">มือใหม่ อยากได้ครบเซ็ต</button>
               </div>
             </div>
 
             <div class="finder-step">
-              <p class="finder-question">2. โทนรสชาติแบบไหนที่ถูกใจคุณ?</p>
+              <p class="finder-question">2. โทนรสชาติและกลิ่นแบบไหนที่ถูกใจ?</p>
               <div class="finder-choices" id="finder-flavor-choices">
                 <button type="button" class="choice-pill is-active" data-flavor="umami">อูมามิเข้มข้น ครีมมี่ หอมถั่ว</button>
-                <button type="button" class="choice-pill" data-flavor="balanced">สดชื่น หวานปลายลิ้น ดื่มง่ายทุกวัน</button>
-                <button type="button" class="choice-pill" data-flavor="bold">บอดี้แน่น หอมคั่ว สู้รสนมได้ดี</button>
+                <button type="button" class="choice-pill" data-flavor="balanced">สดชื่น หวานปลายลิ้น ดื่มง่าย</button>
+                <button type="button" class="choice-pill" data-flavor="bold">บอดี้แน่น หอมคั่ว คาเฟอีนต่ำหรือสู้รสนม</button>
               </div>
             </div>
           </div>
@@ -171,10 +202,10 @@
         </div>
 
         <div class="table-wrap reveal">
-          <table class="tasting-table" aria-label="ตารางเปรียบเทียบรสชาติมัทฉะ">
+          <table class="tasting-table" aria-label="ตารางเปรียบเทียบรสชาติชาญี่ปุ่น">
             <thead>
               <tr>
-                <th>รุ่นชา (Matcha)</th>
+                <th>รุ่นชา (Tea)</th>
                 <th>สายพันธุ์ / แหล่งปลูก</th>
                 <th>ความอูมามิ</th>
                 <th>ความหวานละมุน</th>
@@ -185,31 +216,49 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Hikari (光)</strong></td>
-                <td>Samidori · Uji Single Cultivar</td>
-                <td><span class="meter" aria-label="5 จาก 5"><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span></span></td>
-                <td><span class="meter" aria-label="5 จาก 5"><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span></span></td>
-                <td><span class="meter" aria-label="4 จาก 5"><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot"></span></span></td>
-                <td>พิสตาชิโอ, ครีมสด, สาหร่ายทะเลอ่อน</td>
-                <td>ชงเพียว (Usucha / Koicha)</td>
+                <td data-label="รุ่นชา"><strong>Hikari (光)</strong></td>
+                <td data-label="สายพันธุ์">Samidori · Uji Single Cultivar</td>
+                <td data-label="ความอูมามิ"><span class="meter" aria-label="5 จาก 5"><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span></span></td>
+                <td data-label="ความหวาน"><span class="meter" aria-label="5 จาก 5"><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span></span></td>
+                <td data-label="ความเข้มบอดี้"><span class="meter" aria-label="4 จาก 5"><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot"></span></span></td>
+                <td data-label="โทนกลิ่นหลัก">พิสตาชิโอ, ครีมสด, สาหร่ายทะเลอ่อน</td>
+                <td data-label="เหมาะสำหรับ">ชงเพียว (Usucha / Koicha)</td>
               </tr>
               <tr>
-                <td><strong>Suisei (翠星)</strong></td>
-                <td>Okumidori &amp; Yabukita · Uji</td>
-                <td><span class="meter" aria-label="4 จาก 5"><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot"></span></span></td>
-                <td><span class="meter" aria-label="4 จาก 5"><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot"></span></span></td>
-                <td><span class="meter" aria-label="3 จาก 5"><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot"></span><span class="meter-dot"></span></span></td>
-                <td>ถั่วแระญี่ปุ่น, ดอกไม้ขาว, หญ้าอ่อนหลังฝน</td>
-                <td>ชงเพียวทุกวัน &amp; ลาเต้ไลท์</td>
+                <td data-label="รุ่นชา"><strong>Suisei (翠星)</strong></td>
+                <td data-label="สายพันธุ์">Okumidori &amp; Yabukita · Uji</td>
+                <td data-label="ความอูมามิ"><span class="meter" aria-label="4 จาก 5"><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot"></span></span></td>
+                <td data-label="ความหวาน"><span class="meter" aria-label="4 จาก 5"><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot"></span></span></td>
+                <td data-label="ความเข้มบอดี้"><span class="meter" aria-label="3 จาก 5"><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot"></span><span class="meter-dot"></span></span></td>
+                <td data-label="โทนกลิ่นหลัก">ถั่วแระญี่ปุ่น, ดอกไม้ขาว, หญ้าอ่อนหลังฝน</td>
+                <td data-label="เหมาะสำหรับ">ชงเพียวทุกวัน &amp; ลาเต้ไลท์</td>
               </tr>
               <tr>
-                <td><strong>Kumo (雲)</strong></td>
-                <td>Uji &amp; Wazuka Barista Blend</td>
-                <td><span class="meter" aria-label="3 จาก 5"><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot"></span><span class="meter-dot"></span></span></td>
-                <td><span class="meter" aria-label="3 จาก 5"><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot"></span><span class="meter-dot"></span></span></td>
-                <td><span class="meter" aria-label="5 จาก 5"><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span></span></td>
-                <td>ดาร์กช็อกโกแลต, ถั่วคั่ว, ชาเขียวเข้ม</td>
-                <td>มัทฉะลาเต้เย็น / นมโอ๊ต / เบเกอรี่พรีเมียม</td>
+                <td data-label="รุ่นชา"><strong>Kumo (雲)</strong></td>
+                <td data-label="สายพันธุ์">Uji &amp; Wazuka Barista Blend</td>
+                <td data-label="ความอูมามิ"><span class="meter" aria-label="3 จาก 5"><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot"></span><span class="meter-dot"></span></span></td>
+                <td data-label="ความหวาน"><span class="meter" aria-label="3 จาก 5"><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot"></span><span class="meter-dot"></span></span></td>
+                <td data-label="ความเข้มบอดี้"><span class="meter" aria-label="5 จาก 5"><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span></span></td>
+                <td data-label="โทนกลิ่นหลัก">ดาร์กช็อกโกแลต, ถั่วคั่ว, ชาเขียวเข้ม</td>
+                <td data-label="เหมาะสำหรับ">มัทฉะลาเต้เย็น / นมโอ๊ต</td>
+              </tr>
+              <tr>
+                <td data-label="รุ่นชา"><strong>Kagari (篝)</strong></td>
+                <td data-label="สายพันธุ์">Uji Karigane Hojicha (คั่วก้านชา)</td>
+                <td data-label="ความอูมามิ"><span class="meter" aria-label="2 จาก 5"><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot"></span><span class="meter-dot"></span><span class="meter-dot"></span></span></td>
+                <td data-label="ความหวาน"><span class="meter" aria-label="4 จาก 5"><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot"></span></span></td>
+                <td data-label="ความเข้มบอดี้"><span class="meter" aria-label="4 จาก 5"><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot"></span></span></td>
+                <td data-label="โทนกลิ่นหลัก">คาราเมลคั่ว, เฮเซลนัท, ไม้สนอบอุ่น</td>
+                <td data-label="เหมาะสำหรับ">ดื่มช่วงบ่าย-เย็น (คาเฟอีนต่ำ) &amp; ลาเต้</td>
+              </tr>
+              <tr>
+                <td data-label="รุ่นชา"><strong>Shizuku (雫)</strong></td>
+                <td data-label="สายพันธุ์">Gokou Gyokuro · Uji Loose Leaf</td>
+                <td data-label="ความอูมามิ"><span class="meter" aria-label="5 จาก 5"><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span></span></td>
+                <td data-label="ความหวาน"><span class="meter" aria-label="5 จาก 5"><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span></span></td>
+                <td data-label="ความเข้มบอดี้"><span class="meter" aria-label="3 จาก 5"><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot is-filled"></span><span class="meter-dot"></span><span class="meter-dot"></span></span></td>
+                <td data-label="โทนกลิ่นหลัก">น้ำซุปดาชิหวานละมุน, ใบอ่อนสด, หวานชุ่มคอ</td>
+                <td data-label="เหมาะสำหรับ">ชงกาน้ำ kyusu อุณหภูมิต่ำ (55°C)</td>
               </tr>
             </tbody>
           </table>
@@ -221,9 +270,9 @@
     <section class="section section--dark" id="origin" aria-labelledby="origin-heading">
       <div class="container">
         <div class="section-header">
-          <div class="eyebrow">FROM UJI TO YOUR BOWL</div>
+          <div class="eyebrow">FROM UJI TO YOUR CUP</div>
           <h2 class="section-title" id="origin-heading">ความละเมียดละไมที่สัมผัสได้ตั้งแต่เปิดฝากระป๋อง</h2>
-          <p class="section-lead">มัทฉะที่ดีไม่ควรขมบาดคอหรือมีสีหม่น ทุกขั้นตอนของเราจึงเริ่มจากไร่ชาขนาดเล็กในหุบเขาอุจิที่สืบทอดภูมิปัญญามากว่า 4 รุ่น</p>
+          <p class="section-lead">ชาญี่ปุ่นที่ดีไม่ควรขมบาดคอหรือมีสีหม่น ทุกขั้นตอนของเราจึงเริ่มจากไร่ชาขนาดเล็กในหุบเขาอุจิที่สืบทอดภูมิปัญญามากว่า 4 รุ่น</p>
         </div>
 
         <div class="origin-grid">
@@ -235,32 +284,45 @@
 
           <article class="origin-pillar reveal">
             <span class="origin-num">02</span>
-            <h3>โม่หินแกรนิตอย่างช้าๆ</h3>
-            <p>ใบชาเท็นฉะที่คัดก้านและเส้นใบออกแล้วจะถูกบดด้วยโม่หินแกรนิตแบบดั้งเดิมได้เพียง 40 กรัมต่อชั่วโมง เพื่อป้องกันความร้อนไม่ให้ทำลายกลิ่นหอมอันบอบบางของชา</p>
+            <h3>โม่หินแกรนิต &amp; คั่วไฟอ่อนอย่างช้าๆ</h3>
+            <p>ใบชาเท็นฉะจะถูกบดด้วยโม่หินแกรนิตเพียง 40 กรัมต่อชั่วโมง ส่วนก้านชาคาริกาเนะสำหรับโฮจิฉะคั่วด้วยหม้อดินอุณหภูมิคุมละเอียด เพื่อเก็บกลิ่นหอมอโรม่าไว้อย่างสมบูรณ์</p>
           </article>
 
           <article class="origin-pillar reveal">
             <span class="origin-num">03</span>
             <h3>ซีลไนโตรเจน &amp; ส่งควบคุมอุณหภูมิ</h3>
-            <p>บรรจุทันทีหลังโม่เสร็จในกระป๋องทึบแสงสองชั้นและนำเข้าทางอากาศแบบควบคุมอุณหภูมิ เพื่อคงความสดใหม่เสมือนเพิ่งเปิดจากโรงโม่ที่เกียวโต</p>
+            <p>บรรจุทันทีหลังผลิตในกระป๋องทึบแสงสองชั้นและนำเข้าทางอากาศแบบควบคุมอุณหภูมิ 4°C เพื่อคงความสดใหม่เสมือนเพิ่งเปิดจากโรงชาที่เกียวโต</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Brewing Ritual & Whisk Timer -->
+    <!-- Interactive Brewing Ritual & Smart Cup Scaler -->
     <section class="section section--alt" id="ritual" aria-labelledby="ritual-heading">
       <div class="container">
-        <div class="section-header">
-          <div class="eyebrow">DAILY RITUAL</div>
-          <h2 class="section-title" id="ritual-heading">ชงมัทฉะให้อร่อยระดับคาเฟ่ที่บ้าน</h2>
-          <p class="section-lead">เลือกเมนูที่อยากชงเพื่อดูสัดส่วนที่แม่นยำ พร้อมตัวจับเวลาตีฟองด้วยแปรงไม้ไผ่</p>
+        <div class="section-header section-header--split">
+          <div>
+            <div class="eyebrow">DAILY TEA RITUAL</div>
+            <h2 class="section-title" id="ritual-heading">ชงชาให้อร่อยระดับบาร์ชาที่บ้าน</h2>
+            <p class="section-lead">เลือกเมนูชาและจำนวนแก้วที่ต้องการ ระบบจะคำนวณสัดส่วนใบชา น้ำ และนมให้แม่นยำ พร้อมตัวจับเวลาแบบเรียลไทม์</p>
+          </div>
+
+          <div class="servings-control" role="group" aria-label="เลือกจำนวนแก้ว">
+            <span class="servings-label">จำนวนแก้ว:</span>
+            <div class="servings-pills" id="servings-pills">
+              <button type="button" class="serving-pill is-active" data-servings="1">1 แก้ว</button>
+              <button type="button" class="serving-pill" data-servings="2">2 แก้ว</button>
+              <button type="button" class="serving-pill" data-servings="3">3 แก้ว</button>
+            </div>
+          </div>
         </div>
 
-        <div class="ritual-tabs" role="tablist" aria-label="เลือกสูตรชงมัทฉะ">
+        <div class="ritual-tabs" role="tablist" aria-label="เลือกสูตรชงชา">
           <button type="button" class="filter-btn is-active" data-recipe="usucha" id="recipe-usucha" role="tab" aria-selected="true">ชงเพียว (Usucha)</button>
-          <button type="button" class="filter-btn" data-recipe="latte" id="recipe-latte" role="tab" aria-selected="false">มัทฉะลาเต้เย็น (Iced Latte)</button>
+          <button type="button" class="filter-btn" data-recipe="latte" id="recipe-latte" role="tab" aria-selected="false">มัทฉะลาเต้เย็น</button>
           <button type="button" class="filter-btn" data-recipe="koicha" id="recipe-koicha" role="tab" aria-selected="false">ชงเข้มข้น (Koicha)</button>
+          <button type="button" class="filter-btn" data-recipe="hojicha" id="recipe-hojicha" role="tab" aria-selected="false">โฮจิฉะคั่วร้อน</button>
+          <button type="button" class="filter-btn" data-recipe="gyokuro" id="recipe-gyokuro" role="tab" aria-selected="false">เกียวคุโระ (Kyusu)</button>
         </div>
 
         <div class="ritual-layout">
@@ -269,7 +331,7 @@
           </div>
 
           <div class="timer-card">
-            <div class="timer-kicker">WHISKING TIMER · จับเวลาตีชา</div>
+            <div class="timer-kicker" id="timer-kicker">WHISKING TIMER · จับเวลาตีชา</div>
             <div class="timer-ring-wrap">
               <svg class="timer-svg" viewBox="0 0 160 160" aria-hidden="true">
                 <circle class="timer-track" cx="80" cy="80" r="75"></circle>
@@ -295,8 +357,8 @@
       <div class="container">
         <div class="section-header">
           <div class="eyebrow">VOICES FROM OUR COMMUNITY</div>
-          <h2 class="section-title" id="reviews-heading">เสียงจากคนรักมัทฉะ</h2>
-          <p class="section-lead">รีวิวจริงจากลูกค้าและบาริสต้าที่เลือกดื่ม MORI NO CHA ในทุกเช้า</p>
+          <h2 class="section-title" id="reviews-heading">เสียงจากคนรักชา</h2>
+          <p class="section-lead">รีวิวจริงจากลูกค้าและบาริสต้าที่เลือกดื่ม MORI NO CHA ในทุกช่วงเวลาของวัน</p>
         </div>
 
         <div class="reviews-grid">
@@ -311,16 +373,16 @@
 
           <article class="review-card reveal">
             <div class="review-stars" aria-label="5 จาก 5 ดาว">★★★★★</div>
-            <p class="review-quote">“ใช้ Kumo ชงกับนมโอ๊ตเย็นทุกเช้า บอดี้ชัดมากครับ ไม่โดนรสนมกลบ สีเป็นชั้นสวยเหมือนร้านที่เกียวโต ซื้อกระปุก 100g คุ้มกว่าซื้อกาแฟนอกบ้านเยอะ”</p>
+            <p class="review-quote">“ใช้ Kumo ชงกับนมโอ๊ตเย็นทุกเช้า บอดี้ชัดมากครับ ไม่โดนรสนมกลบ สีเป็นชั้นสวยเหมือนร้านที่เกียวโต ส่วนตอนเย็นชง Kagari โฮจิฉะคั่วหอมผ่อนคลายดีมาก”</p>
             <div class="review-author">
               <strong>คุณปิยะวัฒน์ ส.</strong>
-              <span>สั่งซื้อ Kumo 100g · เชียงใหม่</span>
+              <span>สั่งซื้อ Kumo &amp; Kagari · เชียงใหม่</span>
             </div>
           </article>
 
           <article class="review-card reveal">
             <div class="review-stars" aria-label="5 จาก 5 ดาว">★★★★★</div>
-            <p class="review-quote">“สั่ง Uji Ritual Set เป็นของขวัญวันเกิดให้แฟน แพ็กเกจเรียบหรูมาก ชามเซรามิกงานมือจับถนัดมือดี แปรงไม้ไผ่ตีฟองขึ้นไว แถมมีวิธีชงให้ทำตามง่ายเลยค่ะ”</p>
+            <p class="review-quote">“สั่ง Uji Ritual Set เป็นของขวัญวันเกิดให้แฟน แพ็กเกจเรียบหรูมาก ชามเซรามิกงานมือจับถนัดมือดี แปรงไม้ไผ่ตีฟองขึ้นไว แถมเปิดสูตรจับเวลาบนมือถือชงตามได้ทันที”</p>
             <div class="review-author">
               <strong>คุณเมธินี ว.</strong>
               <span>สั่งซื้อ Uji Ritual Set · นนทบุรี</span>
@@ -337,18 +399,18 @@
 
           <div class="faq-list">
             <details class="faq-item" open>
-              <summary>ควรเก็บรักษามัทฉะอย่างไรให้สีสวยและหอมนานที่สุด?</summary>
-              <p class="faq-answer">ปิดฝาให้สนิทหลังเปิดใช้ทุกครั้งและเก็บในตู้เย็นช่องธรรมดา (ห่างจากอาหารที่มีกลิ่นแรง) เพื่อชะลอปฏิกิริยาออกซิเดชัน แนะนำให้ดื่มให้หมดภายใน 6–8 สัปดาห์หลังเปิดกระป๋องเพื่อรสชาติที่ดีที่สุดครับ</p>
+              <summary>ควรเก็บรักษามัทฉะและชาใบอย่างไรให้หอมนานที่สุด?</summary>
+              <p class="faq-answer">ปิดฝาให้สนิทหลังเปิดใช้ทุกครั้งและเก็บในตู้เย็นช่องธรรมดา (ห่างจากอาหารที่มีกลิ่นแรง) เพื่อชะลอปฏิกิริยาออกซิเดชัน แนะนำให้ดื่มมัทฉะให้หมดภายใน 6–8 สัปดาห์หลังเปิดกระป๋องเพื่อสีและรสชาติที่ดีที่สุดครับ</p>
             </details>
 
             <details class="faq-item">
-              <summary>มัทฉะเกรดพิธีการ (Ceremonial) ต่างจากผงชาเขียวทั่วไปอย่างไร?</summary>
-              <p class="faq-answer">เกรดพิธีการผลิตจากยอดอ่อนใบชาฤดูแรกที่คลุมแสงแดดก่อนเก็บและคัดเอาก้านใบออกทั้งหมดก่อนโม่หิน ทำให้ได้เนื้อผงเนียนละเอียด สีเขียวมรกตสด รสอูมามิหวานละมุน และไม่ขมฝาดเหมือนชาเขียวบดทั่วไปครับ</p>
+              <summary>มัทฉะเกรดพิธีการต่างจากโฮจิฉะและเกียวคุโระอย่างไร?</summary>
+              <p class="faq-answer">มัทฉะและเกียวคุโระใช้ใบชาคลุมแสงฤดูแรกให้รสนุ่มอูมามิสูงเหมือนกัน แต่มัทฉะจะโม่หินเป็นผงละเอียดดื่มทั้งใบ ส่วนเกียวคุโระชงผ่านกาด้วยน้ำอุ่น 55°C ขณะที่โฮจิฉะคั่วก้านชาด้วยไฟอ่อนจนหอมคาราเมลและมีคาเฟอีนต่ำ ดื่มได้แม้ช่วงค่ำครับ</p>
             </details>
 
             <details class="faq-item">
               <summary>ชงกับนมโอ๊ตหรือนมวัว ควรเลือกรุ่นไหนดี?</summary>
-              <p class="faq-answer">หากชอบรสมัทฉะเข้มข้น ชัดเจน สู้รสนมได้ดี แนะนำรุ่น Kumo (Barista Blend) ครับ แต่หากชอบลาเต้โทนละมุน หอมหวานสดชื่นและอยากชงเพียวได้ด้วย รุ่น Suisei จะตอบโจทย์ทั้งสองแบบครับ</p>
+              <p class="faq-answer">หากชอบรสมัทฉะเข้มข้นชัดเจน แนะนำรุ่น Kumo (Barista Blend) ครับ หากชอบลาเต้โทนละมุนสดชื่นเลือก Suisei หรือถ้าอยากเปลี่ยนบรรยากาศเป็นลาเต้กลิ่นคั่วหอมแนะนำโฮจิฉะ Kagari ครับ</p>
             </details>
 
             <details class="faq-item">
@@ -370,19 +432,19 @@
             <span class="brand-seal" aria-hidden="true">森</span>
             <span class="brand-text">
               <span class="brand-name">MORI NO CHA</span>
-              <span class="brand-sub">UJI KYOTO · 宇治抹茶</span>
+              <span class="brand-sub">UJI KYOTO · MODERN TEA HOUSE</span>
             </span>
           </a>
-          <p class="footer-brand-desc">บ้านชาญี่ปุ่นขนาดเล็กที่ตั้งใจคัดสรรมัทฉะเก็บเกี่ยวฤดูแรกจากไร่พันธมิตรในเมืองอุจิ เพื่อให้ทุกเช้าของคุณสงบและกลมกล่อมยิ่งขึ้น</p>
+          <p class="footer-brand-desc">บ้านชาญี่ปุ่นร่วมสมัยที่ตั้งใจคัดสรรชาเก็บเกี่ยวฤดูแรกจากไร่พันธมิตรในเมืองอุจิ เพื่อให้ทุกช่วงเวลาดื่มชาของคุณสงบและกลมกล่อมยิ่งขึ้น</p>
         </div>
 
         <div class="footer-col">
           <h4>สำรวจหน้าเว็บ</h4>
           <ul class="footer-links">
-            <li><a href="#collection">คัดสรรชาและอุปกรณ์</a></li>
-            <li><a href="#tasting">ตัวช่วยเลือกมัทฉะ</a></li>
+            <li><a href="#collection">คลังชาและอุปกรณ์ชง</a></li>
+            <li><a href="#tasting">Tea Sommelier ช่วยเลือกชา</a></li>
             <li><a href="#origin">เรื่องราวแหล่งปลูกอุจิ</a></li>
-            <li><a href="#ritual">สูตรชงและจับเวลาตีชา</a></li>
+            <li><a href="#ritual">สูตรชงอัจฉริยะและจับเวลา</a></li>
           </ul>
         </div>
 
@@ -399,10 +461,57 @@
 
       <div class="footer-bottom">
         <span>© 2026 MORI NO CHA Thailand. All rights reserved.</span>
-        <span>Stone-milled in Uji, Kyoto · Stored fresh in Bangkok</span>
+        <span>Stone-milled in Uji, Kyoto · Responsive Tea House UX/UI</span>
       </div>
     </div>
   </footer>
+
+  <!-- Mobile Bottom App Navigation Bar (Thumb-Friendly UX on Mobile/Tablet) -->
+  <nav class="mobile-bottom-bar" id="mobile-bottom-bar" aria-label="แถบนำทางด่วนสำหรับมือถือ">
+    <a href="#top" class="bottom-nav-item is-active" data-nav-section="top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5"></path>
+        <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+      </svg>
+      <span>หน้าหลัก</span>
+    </a>
+    <a href="#collection" class="bottom-nav-item" data-nav-section="collection">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M17 8h1a4 4 0 0 1 0 8h-1"></path>
+        <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"></path>
+        <line x1="6" y1="2" x2="6" y2="4"></line>
+        <line x1="10" y1="2" x2="10" y2="4"></line>
+        <line x1="14" y1="2" x2="14" y2="4"></line>
+      </svg>
+      <span>คลังชา</span>
+    </a>
+    <a href="#tasting" class="bottom-nav-item" data-nav-section="tasting">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"></circle>
+        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+      </svg>
+      <span>หาชา</span>
+    </a>
+    <a href="#ritual" class="bottom-nav-item" data-nav-section="ritual">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="13" r="8"></circle>
+        <polyline points="12 9 12 13 15 15"></polyline>
+        <line x1="9" y1="2" x2="15" y2="2"></line>
+      </svg>
+      <span>ชงชา</span>
+    </a>
+    <button type="button" class="bottom-nav-item bottom-nav-cart" id="mobile-cart-open-btn" aria-label="เปิดตะกร้าสินค้า">
+      <span class="bottom-cart-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span class="bottom-cart-badge" id="mobile-cart-count">0</span>
+      </span>
+      <span>ตะกร้า</span>
+    </button>
+  </nav>
 
   <!-- Backdrop -->
   <div class="backdrop" id="backdrop" aria-hidden="true"></div>
@@ -427,7 +536,7 @@
     </div>
   </aside>
 
-  <!-- Product Tasting Details Modal -->
+  <!-- Product Tasting Details Modal (Bottom Sheet on Mobile) -->
   <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
     <div class="modal-panel" id="product-modal-panel">
       <!-- Populated dynamically by app.js -->
