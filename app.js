@@ -1,6 +1,7 @@
 /* ==========================================================================
-   MORI NO CHA — Modern Responsive Japanese Tea House Logic
-   Catalog, Live Search, Tea Sommelier, Smart Cup Scaler, Timer, Cart & Scroll Spy
+   MORI NO CHA — Vibrant Modern Responsive Japanese Tea House Logic
+   Theme Switcher, Favorites Wishlist, Sort & Search, Tea Sommelier,
+   Smart Cup Scaler, Timer, Cart & Scroll Spy
    ========================================================================== */
 
 (() => {
@@ -17,6 +18,7 @@
     {
       id: 'hikari',
       category: 'ceremonial',
+      tagTone: 'jade',
       gradeLabel: 'Ceremonial · Single Cultivar',
       jpTitle: 'HIKARI · 光',
       name: 'ฮิคาริ — ซามิโดริ เกรดพิธีการสูงสุด',
@@ -24,6 +26,7 @@
       image: 'assets/hikari-matcha.webp',
       imageAlt: 'กระป๋องมัทฉะสีเขียวเข้มรุ่นฮิคาริพร้อมผงมัทฉะสีเขียวมรกตและช้อนตักชาไม้ไผ่',
       shortDesc: 'มัทฉะสายพันธุ์เดี่ยว Samidori คลุมแสง 21 วัน อูมามิเข้มข้น เนื้อครีมมี่ หอมถั่วพิสตาชิโอ ไม่ขมฝาด',
+      brewMeta: { temp: '78°C', time: '20 วิ', style: 'Usucha / Koicha' },
       notes: ['อูมามิสูง', 'พิสตาชิโอ', 'ครีมมี่', 'ชงเพียว'],
       profile: { umami: 5, sweetness: 5, body: 4, astringency: 1 },
       brewTip: 'เหมาะที่สุดสำหรับชงเพียว (Usucha 2g / น้ำ 60ml อุณหภูมิ 78°C) หรือ Koicha',
@@ -35,6 +38,7 @@
     {
       id: 'suisei',
       category: 'ceremonial',
+      tagTone: 'jade',
       gradeLabel: 'Ceremonial · Everyday',
       jpTitle: 'SUISEI · 翠星',
       name: 'ซุยเซ — เกรดพิธีการ ดื่มได้ทุกวัน',
@@ -42,6 +46,7 @@
       image: 'assets/suisei-matcha.webp',
       imageAlt: 'กระปุกชาสีครีมรุ่นซุยเซพร้อมกระชอนร่อนผงมัทฉะละเอียดบนจานหินชนวนสีดำ',
       shortDesc: 'เบลนด์ยอดอ่อนฤดูแรกที่ให้สมดุลระหว่างความสดชื่นและหวานปลายลิ้น ดื่มง่ายทั้งชงเพียวและลาเต้ไลท์',
+      brewMeta: { temp: '78°C', time: '20 วิ', style: 'เพียว & ลาเต้ไลท์' },
       notes: ['หวานปลายลิ้น', 'สดชื่น', 'ดอกไม้ขาว', 'ดื่มง่าย'],
       profile: { umami: 4, sweetness: 4, body: 3, astringency: 2 },
       brewTip: 'อเนกประสงค์ที่สุด ชงเพียวก็ได้กลิ่นหอมสดชื่น หรือเติมนมโอ๊ตเย็นก็ละมุนกำลังดี',
@@ -53,6 +58,7 @@
     {
       id: 'kumo',
       category: 'latte',
+      tagTone: 'amber',
       gradeLabel: 'Barista · Latte Blend',
       jpTitle: 'KUMO · 雲',
       name: 'คุโมะ — เกรดบาริสต้า สำหรับมัทฉะลาเต้',
@@ -60,6 +66,7 @@
       image: 'assets/kumo-latte.webp',
       imageAlt: 'แก้วมัทฉะลาเต้เย็นรุ่นคุโมะแยกชั้นสีเขียวมรกตกับนมโอ๊ตอย่างสวยงาม',
       shortDesc: 'คัดใบชาบอดี้แน่น หอมโทนถั่วคั่วและดาร์กช็อกโกแลต สีเขียวเข้มสวยเด่นชัด ไม่จมเมื่อผสมนมสดหรือนมโอ๊ต',
+      brewMeta: { temp: '80°C', time: '25 วิ', style: 'Iced Latte' },
       notes: ['บอดี้แน่น', 'ถั่วคั่ว', 'ดาร์กช็อกโกแลต', 'สู้รสนม'],
       profile: { umami: 3, sweetness: 3, body: 5, astringency: 2 },
       brewTip: 'แนะนำ 3.5g ตีกับน้ำอุ่น 40ml แล้วเทราดบนน้ำแข็งและนมโอ๊ตเย็น 130ml',
@@ -71,6 +78,7 @@
     {
       id: 'kagari',
       category: 'latte',
+      tagTone: 'amber',
       gradeLabel: 'Roasted · Low Caffeine',
       jpTitle: 'KAGARI · 篝',
       name: 'คางาริ — โฮจิฉะคั่วก้านชาอุจิ (Karigane)',
@@ -78,6 +86,7 @@
       image: 'assets/hojicha-tea.webp',
       imageAlt: 'ถ้วยชาโฮจิฉะสีอำพันอุ่นๆ คู่กับกระปุกชาสีดำด้านและก้านชาคั่วบนโต๊ะหิน',
       shortDesc: 'ก้านชาคาริกาเนะคัดพิเศษคั่วไฟอ่อนจนได้กลิ่นคาราเมลและเฮเซลนัทอุ่นละมุน คาเฟอีนต่ำ ดื่มได้ทั้งร้อน เย็น และชงลาเต้ช่วงบ่าย-ค่ำ',
+      brewMeta: { temp: '90°C', time: '45 วิ', style: 'ร้อน / เย็น / ลาเต้' },
       notes: ['คาราเมลคั่ว', 'เฮเซลนัท', 'คาเฟอีนต่ำ', 'ดื่มช่วงค่ำ'],
       profile: { umami: 2, sweetness: 4, body: 4, astringency: 1 },
       brewTip: 'ชงร้อนด้วยน้ำ 90°C ปริมาณ 150ml แช่ 45 วินาที หรือชงเข้มผสมนมโอ๊ตอุ่นได้หอมละมุน',
@@ -89,6 +98,7 @@
     {
       id: 'shizuku',
       category: 'loose',
+      tagTone: 'teal',
       gradeLabel: 'Shade-Grown · Loose Leaf',
       jpTitle: 'SHIZUKU · 雫',
       name: 'ชิซุคุ — เกียวคุโระยอดอ่อนอุจิ (Gyokuro)',
@@ -96,6 +106,7 @@
       image: 'assets/gyokuro-tea.webp',
       imageAlt: 'กาน้ำชาเซรามิกคิวสุสีขาวและถ้วยชาเกียวคุโระสีเขียวมรกตใสพร้อมใบชาเข็มสีเขียวเข้ม',
       shortDesc: 'ราชาแห่งชาใบญี่ปุ่นที่คลุมแสงนานกว่า 21 วัน ให้รสอูมามิหวานชุ่มคอลุ่มลึกดุจน้ำซุปดาชิ ชงซ้ำได้ถึง 3 น้ำในกาคิวสุ',
+      brewMeta: { temp: '55°C', time: '90 วิ', style: 'ชงกา Kyusu (3 น้ำ)' },
       notes: ['อูมามิลุ่มลึก', 'หวานชุ่มคอ', 'ชงกา Kyusu', 'ชงได้ 3 น้ำ'],
       profile: { umami: 5, sweetness: 5, body: 3, astringency: 1 },
       brewTip: 'ใช้น้ำอุ่นอุณหภูมิต่ำ 55°C ปริมาณ 60ml ต่อใบชา 5g แช่ 90 วินาทีในน้ำแรก',
@@ -107,6 +118,7 @@
     {
       id: 'ritual-set',
       category: 'teaware',
+      tagTone: 'charcoal',
       gradeLabel: 'Complete Starter Kit',
       jpTitle: 'UJI RITUAL SET · 茶道具',
       name: 'ชุดชงมัทฉะครบเซ็ต 4 ชิ้น + ชาทดลอง',
@@ -114,6 +126,7 @@
       image: 'assets/ritual-set.webp',
       imageAlt: 'ชุดอุปกรณ์ชงมัทฉะครบเซ็ตบนถาดไม้ฮิโนกิ มีชามเซรามิก แปรงไม้ไผ่ 100 ซี่ ที่วางแปรง และช้อนตักชา',
       shortDesc: 'ครบทุกชิ้นสำหรับเริ่มต้นชงชาที่บ้าน: ชามเซรามิกงานมือ, แปรงไม้ไผ่ 100 ซี่, ที่วางแปรง, ช้อนตักชา พร้อมแถม Suisei 15g',
+      brewMeta: { temp: 'ครบ 4 ชิ้น', time: 'แถมชา 15g', style: 'Starter Kit' },
       notes: ['ครบพร้อมชง', 'แปรง 100 ซี่', 'แถมชา 15g', 'เหมาะเป็นของขวัญ'],
       profile: { umami: 4, sweetness: 4, body: 4, astringency: 1 },
       brewTip: 'แช่ปลายแปรงไม้ไผ่ในน้ำอุ่น 15 วินาทีก่อนตีชาทุกครั้ง เพื่อช่วยให้ก้านไผ่นุ่มและตีฟองเนียนขึ้น',
@@ -128,6 +141,7 @@
     usucha: {
       title: 'ชงเพียวแบบบาง (Usucha · 薄茶)',
       kicker: 'WHISKING TIMER · จับเวลาตีฟอง',
+      recommendedProductId: 'hikari',
       seconds: 20,
       tip: 'ขยับข้อมือเป็นตัว W หรือ M เร็วๆ บนผิวน้ำเพื่อสร้างไมโครโฟมเนียนละเอียด',
       buildSpecs: (n) => [
@@ -146,6 +160,7 @@
     latte: {
       title: 'มัทฉะลาเต้เย็น (Iced Matcha Latte)',
       kicker: 'SHOT WHISK TIMER · จับเวลาตีช็อต',
+      recommendedProductId: 'kumo',
       seconds: 25,
       tip: 'ตีช็อตมัทฉะให้เข้มข้นและละลายเนียนทั่วถึงก่อนเทราดบนน้ำแข็งเพื่อให้แยกชั้นสวยงาม',
       buildSpecs: (n) => [
@@ -164,6 +179,7 @@
     koicha: {
       title: 'ชงเข้มข้นแบบพิธีการ (Koicha · 濃茶)',
       kicker: 'KNEADING TIMER · จับเวลานวดชา',
+      recommendedProductId: 'hikari',
       seconds: 30,
       tip: 'สำหรับการชง Koicha ไม่ต้องตีให้เกิดฟอง แต่ใช้การคนและนวดช้าๆ ให้เนื้อเนียนเงาเหมือนช็อกโกแลตละลาย',
       buildSpecs: (n) => [
@@ -182,6 +198,7 @@
     hojicha: {
       title: 'โฮจิฉะคั่วร้อน (Uji Karigane Hojicha)',
       kicker: 'STEEPING TIMER · จับเวลาแช่ชา',
+      recommendedProductId: 'kagari',
       seconds: 45,
       tip: 'ใช้น้ำร้อน 90°C เพื่อปลุกกลิ่นหอมคาราเมลและถั่วคั่วจากก้านชาคาริกาเนะอย่างเต็มที่',
       buildSpecs: (n) => [
@@ -200,6 +217,7 @@
     gyokuro: {
       title: 'เกียวคุโระชงกาคิวสุ (Uji Gyokuro)',
       kicker: 'INFUSION TIMER · จับเวลาชงชาใบ',
+      recommendedProductId: 'shizuku',
       seconds: 90,
       tip: 'หัวใจของเกียวคุโระคือน้ำอุณหภูมิต่ำ 55°C เพื่อสกัดกรดอะมิโน L-Theanine ให้ได้รสหวานอูมามิบริสุทธิ์',
       buildSpecs: (n) => [
@@ -219,8 +237,11 @@
 
   // Application State
   const state = {
+    theme: 'light',
     filter: 'all',
+    sortBy: 'featured',
     searchQuery: '',
+    favorites: [],
     selectedVariants: {
       hikari: 'hikari-30',
       suisei: 'suisei-30',
@@ -244,28 +265,51 @@
     cart: [],
     promoCode: '',
     promoFeedback: { text: '', ok: false },
-    drawerMode: 'cart', // 'cart' | 'checkout' | 'receipt'
+    drawerMode: 'cart',
     lastOrder: null
   };
 
-  function loadCart() {
+  function loadPersistedState() {
     try {
-      const raw = window.localStorage.getItem('mnc_cart_v2');
-      if (raw) {
-        const parsed = JSON.parse(raw);
+      const rawCart = window.localStorage.getItem('mnc_cart_v2');
+      if (rawCart) {
+        const parsed = JSON.parse(rawCart);
         if (Array.isArray(parsed)) state.cart = parsed;
       }
+      const rawFavs = window.localStorage.getItem('mnc_favs_v1');
+      if (rawFavs) {
+        const parsed = JSON.parse(rawFavs);
+        if (Array.isArray(parsed)) state.favorites = parsed;
+      }
+      const savedTheme = window.localStorage.getItem('mnc_theme_v1');
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        state.theme = savedTheme;
+      }
     } catch (_) {
-      // Ignore storage restrictions
+      // Ignore storage access errors
     }
+    document.documentElement.setAttribute('data-theme', state.theme);
   }
 
   function saveCart() {
     try {
       window.localStorage.setItem('mnc_cart_v2', JSON.stringify(state.cart));
-    } catch (_) {
-      // Ignore storage errors
-    }
+    } catch (_) {}
+  }
+
+  function saveFavorites() {
+    try {
+      window.localStorage.setItem('mnc_favs_v1', JSON.stringify(state.favorites));
+    } catch (_) {}
+  }
+
+  function toggleTheme() {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', state.theme);
+    try {
+      window.localStorage.setItem('mnc_theme_v1', state.theme);
+    } catch (_) {}
+    showToast(state.theme === 'dark' ? 'เปลี่ยนเป็นโหมดบาร์ชาเข้ม (Evening Tea Lounge)' : 'เปลี่ยนเป็นโหมดสว่างสดใส (Daytime Tea Room)');
   }
 
   function formatTHB(amount) {
@@ -292,8 +336,41 @@
     }, 2600);
   }
 
+  function updateFavoritesUI() {
+    const favBtn = document.getElementById('header-fav-btn');
+    const favCount = document.getElementById('header-fav-count');
+    if (favCount) favCount.textContent = String(state.favorites.length);
+    if (favBtn) favBtn.classList.toggle('has-items', state.favorites.length > 0);
+  }
+
+  function toggleFavorite(productId) {
+    const product = getProductById(productId);
+    if (!product) return;
+    const idx = state.favorites.indexOf(productId);
+    if (idx >= 0) {
+      state.favorites.splice(idx, 1);
+      showToast(`นำ "${product.jpTitle.split('·')[0].trim()}" ออกจากรายการที่ถูกใจแล้ว`);
+    } else {
+      state.favorites.push(productId);
+      showToast(`บันทึก "${product.jpTitle.split('·')[0].trim()}" ไว้ในรายการที่ถูกใจแล้ว ♥`);
+    }
+    saveFavorites();
+    updateFavoritesUI();
+    renderProducts();
+  }
+
+  function setCategoryFilter(filterName) {
+    state.filter = filterName;
+    document.querySelectorAll('.filter-bar [data-filter]').forEach((b) => {
+      const active = b.dataset.filter === filterName;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+    renderProducts();
+  }
+
   // =========================================================================
-  // 1. Render Product Catalog (Category + Live Search)
+  // 1. Render Product Catalog (Category + Favorites + Search + Sort)
   // =========================================================================
   function renderProducts() {
     const grid = document.getElementById('product-grid');
@@ -301,8 +378,13 @@
     if (!grid) return;
 
     const query = state.searchQuery.trim().toLowerCase();
-    const list = PRODUCTS.filter((p) => {
-      const matchesCat = state.filter === 'all' || p.category === state.filter;
+    let list = PRODUCTS.filter((p) => {
+      const matchesCat =
+        state.filter === 'all'
+          ? true
+          : state.filter === 'favorites'
+          ? state.favorites.includes(p.id)
+          : p.category === state.filter;
       if (!matchesCat) return false;
       if (!query) return true;
       const haystack = [p.name, p.jpTitle, p.origin, p.shortDesc, p.gradeLabel, ...p.notes]
@@ -311,15 +393,35 @@
       return haystack.includes(query);
     });
 
+    if (state.sortBy === 'price-asc') {
+      list = [...list].sort(
+        (a, b) =>
+          getVariant(a, state.selectedVariants[a.id]).price -
+          getVariant(b, state.selectedVariants[b.id]).price
+      );
+    } else if (state.sortBy === 'price-desc') {
+      list = [...list].sort(
+        (a, b) =>
+          getVariant(b, state.selectedVariants[b.id]).price -
+          getVariant(a, state.selectedVariants[a.id]).price
+      );
+    } else if (state.sortBy === 'umami-desc') {
+      list = [...list].sort((a, b) => b.profile.umami - a.profile.umami);
+    }
+
     if (countEl) {
       countEl.textContent = `แสดง ${list.length} จาก ${PRODUCTS.length} รายการ`;
     }
 
     if (list.length === 0) {
+      const emptyMsg =
+        state.filter === 'favorites'
+          ? 'ยังไม่มีชาในรายการที่ถูกใจ กดไอคอนหัวใจบนการ์ดชาเพื่อบันทึกได้เลยครับ'
+          : `ไม่พบชาที่ตรงกับคำค้นหา “${state.searchQuery.replace(/</g, '&lt;')}”`;
       grid.innerHTML = `
         <div class="product-empty">
-          <p style="margin: 0 0 0.85rem;">ไม่พบชาที่ตรงกับคำค้นหา “${state.searchQuery.replace(/</g, '&lt;')}”</p>
-          <button type="button" class="btn btn--secondary btn--sm" id="reset-search-btn">ล้างคำค้นหาทั้งหมด</button>
+          <p style="margin: 0 0 0.85rem;">${emptyMsg}</p>
+          <button type="button" class="btn btn--secondary btn--sm" id="reset-search-btn">แสดงชาทั้งหมด</button>
         </div>
       `;
       return;
@@ -328,6 +430,7 @@
     grid.innerHTML = list
       .map((product) => {
         const activeVariant = getVariant(product, state.selectedVariants[product.id]);
+        const isLiked = state.favorites.includes(product.id);
         const variantButtons = product.variants
           .map(
             (v) => `
@@ -350,7 +453,19 @@
           <article class="product-card" data-product-card="${product.id}">
             <div class="product-media">
               <img src="${product.image}" alt="${product.imageAlt}" width="840" height="630" loading="lazy" />
-              <span class="product-grade-tag">${product.gradeLabel}</span>
+              <span class="product-grade-tag tag--${product.tagTone}">${product.gradeLabel}</span>
+              <button
+                type="button"
+                class="card-fav-btn ${isLiked ? 'is-liked' : ''}"
+                data-action="toggle-favorite"
+                data-product="${product.id}"
+                aria-label="${isLiked ? 'นำออกจากรายการถูกใจ' : 'บันทึกเป็นชาที่ถูกใจ'}"
+                aria-pressed="${isLiked}"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </button>
             </div>
             <div class="product-body">
               <div class="product-head">
@@ -362,6 +477,12 @@
                   <span class="product-price">${formatTHB(activeVariant.price)}</span>
                   <span class="product-servings">${activeVariant.servings}</span>
                 </div>
+              </div>
+
+              <div class="product-brew-meta">
+                <span>อุณหภูมิ <strong>${product.brewMeta.temp}</strong></span>
+                <span>เวลา <strong>${product.brewMeta.time}</strong></span>
+                <span>อูมามิ <strong>${product.profile.umami}/5</strong></span>
               </div>
 
               <p class="product-desc">${product.shortDesc}</p>
@@ -556,6 +677,8 @@
     if (!card) return;
 
     const recipe = RECIPES[state.recipe];
+    const recProduct = getProductById(recipe.recommendedProductId);
+    const recVariant = recProduct ? getVariant(recProduct, state.selectedVariants[recProduct.id]) : null;
     const specs = recipe.buildSpecs(state.servings);
     const steps = recipe.buildSteps(state.servings);
 
@@ -581,10 +704,27 @@
       )
       .join('');
 
+    const recBarHtml =
+      recProduct && recVariant
+        ? `
+          <div class="ritual-recommend-bar">
+            <span>ชาแนะนำสำหรับสูตรนี้: <strong>${recProduct.jpTitle.split('·')[0].trim()} (${recVariant.label})</strong> · ${formatTHB(recVariant.price)}</span>
+            <button
+              type="button"
+              class="btn btn--primary btn--sm"
+              data-action="add-to-cart"
+              data-product="${recProduct.id}"
+              data-variant="${recVariant.id}"
+            >เพิ่มลงตะกร้า</button>
+          </div>
+        `
+        : '';
+
     card.innerHTML = `
       <h3 class="product-name" style="margin-bottom: 1.15rem;">${recipe.title} · ${state.servings} แก้ว</h3>
       <div class="ritual-specs">${specsHtml}</div>
       <ol class="ritual-steps">${stepsHtml}</ol>
+      ${recBarHtml}
     `;
 
     if (tipEl) tipEl.textContent = recipe.tip;
@@ -720,6 +860,7 @@
 
   function renderCart() {
     const headerBadge = document.getElementById('header-cart-count');
+    const headerLabel = document.getElementById('header-cart-label');
     const mobileBadge = document.getElementById('mobile-cart-count');
     const shippingBar = document.getElementById('shipping-bar');
     const body = document.getElementById('drawer-body');
@@ -730,6 +871,7 @@
 
     if (headerBadge) headerBadge.textContent = String(totalQty);
     if (mobileBadge) mobileBadge.textContent = String(totalQty);
+    if (headerLabel) headerLabel.textContent = subtotal > 0 ? formatTHB(subtotal) : 'ตะกร้า';
 
     if (!shippingBar || !body || !footer || !title) return;
 
@@ -951,7 +1093,7 @@
             <button type="button" class="icon-close" id="modal-close-btn" aria-label="ปิดหน้าต่างรายละเอียด">×</button>
           </div>
 
-          <div style="font-size: 0.82rem; color: var(--mnc-ink-muted);">${product.origin}</div>
+          <div style="font-size: 0.84rem; color: var(--mnc-ink-muted);">${product.origin}</div>
           <p class="product-desc">${product.shortDesc}</p>
 
           <div class="profile-bars">
@@ -961,7 +1103,7 @@
             ${renderProfileBar('ความฝาด', product.profile.astringency)}
           </div>
 
-          <p style="font-size: 0.85rem; color: var(--mnc-ink-soft); margin: 0;">
+          <p style="font-size: 0.88rem; color: var(--mnc-ink-soft); margin: 0;">
             <strong>คำแนะนำการชง:</strong> ${product.brewTip}
           </p>
 
@@ -994,11 +1136,12 @@
   }
 
   // =========================================================================
-  // 6. Scroll Progress & Scroll-Spy Active Navigation
+  // 6. Scroll Progress, Back-to-Top & Scroll-Spy Active Navigation
   // =========================================================================
   function initScrollTracking() {
     const header = document.getElementById('site-header');
     const progressEl = document.getElementById('scroll-progress');
+    const backToTop = document.getElementById('back-to-top');
     const sections = ['top', 'collection', 'tasting', 'origin', 'ritual', 'reviews']
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -1006,6 +1149,7 @@
     const updateOnScroll = () => {
       const y = window.scrollY;
       if (header) header.classList.toggle('is-scrolled', y > 12);
+      if (backToTop) backToTop.classList.toggle('is-visible', y > 420);
 
       if (progressEl) {
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -1047,7 +1191,32 @@
       });
     }
 
-    // Search input
+    // Header Accessories
+    document.getElementById('theme-toggle-btn')?.addEventListener('click', toggleTheme);
+
+    document.getElementById('header-search-btn')?.addEventListener('click', () => {
+      document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => document.getElementById('tea-search-input')?.focus(), 380);
+    });
+
+    document.getElementById('header-fav-btn')?.addEventListener('click', () => {
+      setCategoryFilter('favorites');
+      document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('back-to-top')?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Hero Quick Mood Pills
+    document.querySelectorAll('[data-mood-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setCategoryFilter(btn.dataset.moodFilter);
+        document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Search & Sort
     const searchInput = document.getElementById('tea-search-input');
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
@@ -1056,17 +1225,17 @@
       });
     }
 
-    // Category filter tabs
-    document.querySelectorAll('.filter-bar [data-filter]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.filter = btn.dataset.filter;
-        document.querySelectorAll('.filter-bar [data-filter]').forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-selected', String(active));
-        });
+    const sortSelect = document.getElementById('tea-sort-select');
+    if (sortSelect) {
+      sortSelect.addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
         renderProducts();
       });
+    }
+
+    // Category filter tabs
+    document.querySelectorAll('.filter-bar [data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => setCategoryFilter(btn.dataset.filter));
     });
 
     // Finder choice buttons
@@ -1143,14 +1312,13 @@
 
       if (target.id === 'reset-search-btn') {
         state.searchQuery = '';
-        state.filter = 'all';
         if (searchInput) searchInput.value = '';
-        document.querySelectorAll('.filter-bar [data-filter]').forEach((b) => {
-          const active = b.dataset.filter === 'all';
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-selected', String(active));
-        });
-        renderProducts();
+        setCategoryFilter('all');
+        return;
+      }
+
+      if (action === 'toggle-favorite') {
+        toggleFavorite(target.dataset.product);
         return;
       }
 
@@ -1270,7 +1438,8 @@
   }
 
   // Boot
-  loadCart();
+  loadPersistedState();
+  updateFavoritesUI();
   renderProducts();
   renderFinderResult();
   renderRecipe(true);
